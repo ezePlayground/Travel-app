@@ -1,0 +1,21 @@
+{
+  "name": "travel-orchestrator",
+  "version": "0.1.0",
+  "description": "Travel planning orchestrator skills and commands.",
+  "author": {
+    "name": "Ezequiel Vargas"
+  },
+  "license": "UNLICENSED",
+  "keywords": ["travel", "orchestrator", "planning"],
+  "interface": {
+    "displayName": "Travel Orchestrator",
+    "shortDescription": "Plan and generate travel itineraries through the orchestrator",
+    "longDescription": "Provides a slash command and skills for guided travel planning, itinerary generation, validation, adjustment, and internal interaction review.",
+    "developerName": "Ezequiel Vargas",
+    "category": "Productivity",
+    "capabilities": ["Interactive"],
+    "defaultPrompt": [
+      "Start a travel plan with /new-idea"
+    ]
+  }
+}

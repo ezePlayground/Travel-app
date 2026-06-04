@@ -1,0 +1,4 @@
+interface:
+  display_name: "New Idea"
+  short_description: "Clarify a vague trip idea into a usable brief"
+  default_prompt: "Use this skill to help a traveler turn a rough holiday idea into a concise planning brief with only the questions needed to move forward."

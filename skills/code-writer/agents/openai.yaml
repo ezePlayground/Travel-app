@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Writer"
+  short_description: "Implement approved travel deliverables cleanly"
+  default_prompt: "Use this skill to write the final travel webpage or document implementation from an approved design document and content specification, without inventing content or drifting from the design system."

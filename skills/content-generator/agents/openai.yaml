@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Generator"
+  short_description: "Shape itinerary facts into renderer-ready content"
+  default_prompt: "Use this skill to transform an approved travel itinerary into a structured content document for webpage, article, or PDF generation."

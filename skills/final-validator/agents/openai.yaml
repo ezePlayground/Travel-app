@@ -1,0 +1,4 @@
+interface:
+  display_name: "Final Validator"
+  short_description: "Validate final travel outputs for share readiness"
+  default_prompt: "Use this skill to validate a generated travel deliverable against the approved content and design inputs, returning pass or fail status with concrete findings."

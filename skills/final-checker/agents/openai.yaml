@@ -1,0 +1,4 @@
+interface:
+  display_name: "Final Checker"
+  short_description: "Collect approval or revisions from the human"
+  default_prompt: "Use this skill to present a validated travel deliverable to the human, determine whether it is approved, and capture any change requests in a structured way."

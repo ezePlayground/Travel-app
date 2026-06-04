@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan"
+  short_description: "Turn a trip brief into one or more candidate plans"
+  default_prompt: "Use this skill to convert a travel brief into one to five plan options based on certainty, traveler needs, and desired deliverables."

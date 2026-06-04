@@ -1,0 +1,20 @@
+{
+  "name": "travel-app",
+  "interface": {
+    "displayName": "Travel App"
+  },
+  "plugins": [
+    {
+      "name": "travel-orchestrator",
+      "source": {
+        "source": "local",
+        "path": "./plugins/travel-orchestrator"
+      },
+      "policy": {
+        "installation": "INSTALLED_BY_DEFAULT",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

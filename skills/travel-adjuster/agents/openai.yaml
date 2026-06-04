@@ -1,0 +1,4 @@
+interface:
+  display_name: "Travel Adjuster"
+  short_description: "Revise itineraries when travel conditions change"
+  default_prompt: "Use this skill to revise the canonical travel itinerary when conditions change before or during the trip, then prepare downstream regeneration inputs."

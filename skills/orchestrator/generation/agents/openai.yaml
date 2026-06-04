@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generation"
+  short_description: "Generate the final trip deliverables from a selected plan"
+  default_prompt: "Use this skill to turn an approved travel plan into the requested outputs, such as an article, PDF-ready content, a webpage, or all of them."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Travel Planner"
+  short_description: "Build realistic itineraries from traveler briefs"
+  default_prompt: "Use this skill to turn a traveler brief into a realistic, constraint-aware itinerary using official or primary sources whenever external facts are needed."

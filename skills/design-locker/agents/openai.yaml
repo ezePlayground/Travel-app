@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Locker"
+  short_description: "Lock final travel output design to a stable editorial system"
+  default_prompt: "Use this skill to generate a design document for a travel deliverable using the canonical editorial travel design spec, adapting only content-fit details while keeping the visual identity stable."

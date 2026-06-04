@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interaction Reviewer"
+  short_description: "Shadow-review orchestrator replies before the human sees them"
+  default_prompt: "Use this skill to internally review a drafted orchestrator response for correctness, context preservation, routing quality, and major or critical issues before it is shown to the human."
