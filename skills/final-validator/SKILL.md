@@ -28,12 +28,14 @@ Validation is conditional: pass routes to `final-checker`; fail routes a structu
 1. Compare the artifact against the content document for factual fidelity and section completeness.
 2. Compare the artifact against the design document for visual and structural fidelity.
 3. Check that the implementation makes sense, looks good, and is ready to share.
-4. Check accessibility requirements from the design and content contracts, including semantic structure, readable density, hierarchy, navigation, keyboard use, print clarity, and any traveler-specific presentation needs.
-5. Return pass/fail status and explicit findings.
-6. On pass, route to `final-checker`.
-7. On fail, return a structured failure report to `code-writer` repair mode.
-8. Return the validated artifact or block it clearly if issues remain.
-9. Produce the result using `summary.response.md`.
+4. Check UI quality specifically for duplicated information, stale text from prior trips, excessive whitespace, overlong itinerary presentation, broken responsive layout, and empty or awkward filtered states.
+5. Check that activity filters still work when the content includes activity categories.
+6. Check accessibility requirements from the design and content contracts, including semantic structure, readable density, hierarchy, navigation, keyboard use, print clarity, and any traveler-specific presentation needs.
+7. Return pass/fail status and explicit findings.
+8. On pass, route to `final-checker`.
+9. On fail, return a structured failure report to `code-writer` repair mode.
+10. Return the validated artifact or block it clearly if issues remain.
+11. Produce the result using `summary.response.md`.
 
 ## Validation Areas
 
@@ -41,6 +43,9 @@ Validation is conditional: pass routes to `final-checker`; fail routes a structu
 - design consistency
 - implementation sanity
 - UI quality
+- duplicated or stale content
+- whitespace and density
+- activity filter behavior
 - responsive or print readiness where relevant
 - overall share readiness
 - accessibility preservation

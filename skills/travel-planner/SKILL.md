@@ -46,6 +46,7 @@ It can also perform concise destination discovery when the destination is unknow
 - Do not treat inference as fact.
 - If a necessary fact is uncertain, mark it as uncertain rather than stating it strongly.
 - Keep internal provenance strict even if the final summary is concise.
+- Do not show source lists in normal traveler-facing answers unless the traveler asks for citations; keep provenance internal by default.
 
 ## Constraint Logic
 

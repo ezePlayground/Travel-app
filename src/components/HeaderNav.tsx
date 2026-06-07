@@ -10,7 +10,7 @@ const HeaderNav: FC = () => {
           href="#top"
           className="font-display text-lg text-forest transition hover:text-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2"
         >
-          Northern Spain Road Trip
+          Cuenca en clave de agua
         </a>
         <nav aria-label="Section navigation" className="flex min-w-0 flex-1 justify-end gap-3">
           <div className="flex min-w-0 flex-1 items-center justify-end gap-2 overflow-x-auto whitespace-nowrap pr-1">

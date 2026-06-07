@@ -5,7 +5,9 @@
 - Brief ID (`brief_id`): [brief-...]
 - Plan set ID (`plan_set_id`): [plans-...]
 - Brief source: [short description of the trip request]
-- Requested deliverable(s): [article / pdf / webpage / combination]
+- Requested deliverable(s): [article / pdf / webpage / webpage article / combination / default webpage article]
+- Approval state: [needs_plan_selection / pending_generation_approval / approved_for_generation / needs_changes]
+- Default deliverable if approved: [webpage article / user-specified format]
 - Variant count: [1-5]
 - Confidence: [high / medium / low]
 - Itinerary backbone source: `travel-planner`
@@ -81,9 +83,12 @@ Repeat the same structure only if more than 2 variants are needed.
 
 - Best default option: [plan number or none]
 - Why: [short reason]
+- Traveler prompt: [exact concise selection or approval question to show next]
 
 ## Ready For Generation
 
 - Selected plan ID (`plan_id`): [if already chosen]
-- Status: [ready / needs decision / needs clarification]
+- Status: [ready / needs decision / needs clarification / pending approval / approved]
+- Approval phrase handling: [approval phrases route to generation when pending approval / not applicable]
+- Local webpage URL expected after generation: [yes/no]
 - Recommended next skill: `generation`

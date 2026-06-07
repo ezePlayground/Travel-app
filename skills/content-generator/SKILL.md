@@ -60,6 +60,7 @@ The output must be render-ready: `code-writer` should implement the supplied sec
 - Keep facts, terminology, and constraints consistent.
 - Match the requested output format and depth.
 - Avoid over-writing copy when a compact section spec is enough.
+- Keep source/provenance notes internal unless the requested deliverable explicitly includes references.
 
 ## Handoff
 

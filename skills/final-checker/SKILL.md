@@ -25,9 +25,11 @@ Feedback can include itinerary logic and output presentation changes in one requ
 ## Workflow
 
 1. Present the validated result in a way the human can react to clearly.
+   - For local webpage artifacts, include the local URL and ask whether the page is approved or needs itinerary/content/design changes.
 2. When invoked inside the orchestrator generation flow, run the human-facing review prompt through [`interaction-reviewer`](../interaction-reviewer/SKILL.md) as an internal shadow checkpoint before showing it to the human.
 3. If `interaction-reviewer` returns a major or critical intervention, regenerate internally using its correction instructions and review the corrected prompt again.
 4. Determine whether the result is approved or not.
+   Short approval phrases such as "ok", "approved", "looks good", "esta bien", "esta bien gracias", "vamos", or "perfecto" count as approval when the validated artifact is awaiting review.
 5. If changes are requested, classify them:
    - wording or content shaping
    - design polish

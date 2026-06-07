@@ -32,13 +32,15 @@ It also has a repair mode for artifacts that failed `final-validator`.
 3. Implement only the requested deliverable types.
 4. Preserve accessibility, semantic structure, responsiveness, and print or export behavior where relevant.
 5. Implement the supplied content structure deterministically. Do not invent section structure when the content document provides hero, section, itinerary, table, card, and comparison payloads.
-6. If invoked by `final-validator` after a failure, enter repair mode:
+6. For local webpage article deliverables, keep the implementation scannable: compact day cards, expandable detail, no duplicated summary blocks, no stale copy from previous trips, and preserved activity filters when supplied.
+7. After implementing a local webpage article, coordinate through `generation` to start or reuse the local dev server so the traveler receives a URL.
+8. If invoked by `final-validator` after a failure, enter repair mode:
    - read each `finding_id`
    - patch the affected section or component ID
    - preserve existing approved content and design outside the finding scope
    - return the repaired artifact to `final-validator`
-7. Produce the implementation summary using `summary.response.md`.
-8. If implementation inputs are incomplete, use `missing-input.response.md`.
+9. Produce the implementation summary using `summary.response.md`.
+10. If implementation inputs are incomplete, use `missing-input.response.md`.
 
 ## Rules
 

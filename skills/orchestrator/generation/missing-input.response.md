@@ -6,8 +6,8 @@ I can generate the final output, but a few implementation choices are still miss
 
 - Which plan should I implement?
   Name the plan number or title.
-- Which deliverable(s) do you want?
-  `article`, `pdf`, `webpage`, or any combination.
+- Which deliverable(s) do you want, only if no default applies?
+  `article`, `pdf`, `webpage`, or any combination. If a plan or itinerary is already approved and no format was specified, I will default to a local webpage article.
 - If your request changes the actual trip logic, should I revise the itinerary first?
   Examples: delays, fatigue, weather, closures, budget changes.
 - If this is an in-progress trip, which parts are already completed?
@@ -28,7 +28,7 @@ I can generate the final output, but a few implementation choices are still miss
 
 ```md
 Selected plan:
-Deliverable(s):
+Deliverable(s), if not using default local webpage article:
 Trip change needed first:
 Trip state:
 Completed segments:

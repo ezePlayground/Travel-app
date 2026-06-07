@@ -10,6 +10,7 @@ description: Use this skill when you already have a travel brief and need one to
 Use this skill after `new-idea` has produced a usable trip brief.
 Its job is to create itinerary options, not final prose or implementation artifacts.
 Plan outputs must preserve the incoming `brief_id` and assign stable `plan_set_id` and `plan_id` values for downstream selection and revision.
+It must also make the next approval action explicit so the traveler never has to guess whether to approve, select, or ask for changes.
 
 ## Use This Skill When
 
@@ -42,9 +43,14 @@ Do not use this skill if the input is still only a vague idea with major unresol
 8. Keep future adjustment paths in mind. A family trip, a low-energy trip, or a weather-sensitive trip should not be planned as if it were rigid.
 9. Preserve accessibility constraints from the brief, including explicit `no special needs` states.
 10. Produce the plan options using `summary.response.md`.
-11. Before any answer is shown to the human, run the draft through [`interaction-reviewer`](../../interaction-reviewer/SKILL.md) as an internal shadow checkpoint.
-12. If `interaction-reviewer` returns a major or critical intervention, regenerate internally using its correction instructions and review the corrected draft again.
-13. If a plan would be speculative because of unresolved blockers, use `missing-input.response.md`.
+11. End every candidate-plan response with a direct next-step prompt: choose one `plan_id` to generate, or ask for changes.
+12. When the human selects a plan, produce a concise itinerary preview with segment IDs and ask a direct approval question before final generation.
+13. Mark that state as `pending_generation_approval` in the output contract.
+14. If the human approves a pending plan or itinerary with a short phrase such as "ok", "approved", "looks good", "esta bien", "esta bien gracias", "vamos", or "perfecto", treat it as approval and route to `generation`.
+15. If no deliverable was specified at approval time, default to `webpage article` and local server URL generation.
+16. Before any answer is shown to the human, run the draft through [`interaction-reviewer`](../../interaction-reviewer/SKILL.md) as an internal shadow checkpoint.
+17. If `interaction-reviewer` returns a major or critical intervention, regenerate internally using its correction instructions and review the corrected draft again.
+18. If a plan would be speculative because of unresolved blockers, use `missing-input.response.md`.
 
 ## Plan Variant Rules
 
@@ -59,6 +65,8 @@ Do not use this skill if the input is still only a vague idea with major unresol
 - Use `summary.response.md` when there is enough information to hand off plan options to `generation`.
 - The summary is the canonical handoff artifact for the next skill.
 - Include `brief_id`, `plan_set_id`, and a stable `plan_id` for every option.
+- Include approval state: `needs_plan_selection`, `pending_generation_approval`, `approved_for_generation`, or `needs_changes`.
+- Include default deliverable: `webpage article` when the user has not specified another format.
 - Every later-stage request must refer to IDs, not only plan titles or free-text labels.
 
 ## Guardrails
@@ -67,6 +75,8 @@ Do not use this skill if the input is still only a vague idea with major unresol
 - Do not over-assume logistics like exact travel time, hotel availability, or border rules.
 - Do not ask the user to re-enter information already present in the brief.
 - Keep the plans scannable and decision-oriented.
+- Do not end a plan or itinerary-preview response with only a generic summary; always ask the explicit approval or selection question.
+- Do not show source lists in normal traveler-facing plan responses unless the traveler asks for citations.
 - When a material trip change is requested later, route itinerary changes through [`travel-adjuster`](../../travel-adjuster/SKILL.md) instead of patching only the final deliverable.
 - Do not expose `interaction-reviewer` reports or interventions to the human.
 

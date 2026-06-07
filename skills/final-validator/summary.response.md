@@ -20,6 +20,15 @@
 - Issue description: [specific issue]
 - Required fix: [concrete fix for code-writer]
 
+## UI Regression Checks
+
+- Duplicated route or itinerary information: [none / finding IDs]
+- Stale copy from previous trip: [none / finding IDs]
+- Excessive whitespace or weak density: [none / finding IDs]
+- Itinerary too long on first scan: [none / finding IDs]
+- Activity filters present and working: [yes/no/not applicable]
+- Local server URL available for webpage artifacts: [yes/no/not applicable]
+
 ## Validated Artifact
 
 - Artifact returned: [yes / no]

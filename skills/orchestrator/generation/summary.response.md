@@ -7,7 +7,9 @@
 - Selected plan ID (`plan_id`): [plan-...]
 - Revision ID (`revision_id`): [revision-... / none]
 - Revision type (`revision_type`): [none / itinerary / output / mixed]
-- Deliverable(s) generated: [article / pdf / webpage / combination]
+- Approval state consumed: [approved_for_generation / explicit request / none]
+- Deliverable(s) generated: [webpage article / article / pdf / webpage / combination]
+- Deliverable default used: [yes/no + reason]
 - Tone: [value]
 - Audience: [value]
 - Length or depth: [value]
@@ -24,6 +26,7 @@
 - Article artifact ID (`artifact_id`): [artifact-... / not requested]
 - PDF-ready content artifact ID (`artifact_id`): [artifact-... / not requested]
 - Webpage artifact ID (`artifact_id`): [artifact-... / not requested]
+- Local server URL: [URL / not applicable]
 - Segment IDs represented (`segment_id`): [list]
 - Stop IDs represented (`stop_id`): [list]
 
@@ -47,4 +50,4 @@
 ## Final Status
 
 - Status: [complete / partial / blocked]
-- Next action: [deliver / revise / collect more input]
+- Next action: [deliver URL / revise / collect more input]

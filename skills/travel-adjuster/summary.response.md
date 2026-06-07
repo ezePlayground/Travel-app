@@ -6,6 +6,8 @@
 - Revision type (`revision_type`): [itinerary / mixed]
 - Plan ID (`plan_id`): [plan-...]
 - Status: [adjusted / blocked / needs clarification]
+- Approval state: [pending_generation_approval / approved_for_generation / needs_changes]
+- Default deliverable if approved: [webpage article / user-specified format]
 - Reason for change: [value]
 - Scope: [single day / route segment / whole trip]
 - Adjustment scope IDs (`adjustment_scope_ids`): [segment_id / stop_id list]
@@ -49,6 +51,7 @@
 - Requires new design decisions: [yes/no]
 - Requires regeneration (`requires_regeneration`): [yes/no]
 - Requires revalidation (`requires_revalidation`): [yes/no]
+- Local webpage URL expected after generation: [yes/no]
 
 ## Ready For Handoff
 

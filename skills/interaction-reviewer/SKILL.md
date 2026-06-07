@@ -34,11 +34,22 @@ Do not use this skill to validate final rendered artifacts. That belongs to `fin
 1. Review the draft answer against the human request and available context.
 2. Check whether it preserves constraints, IDs, unknowns, accepted/rejected suggestions, accessibility needs, and routing rules.
 3. Check for example-echo failures: never recommend an option the human supplied only as an example or similarity reference unless the human explicitly asks for it.
-4. Classify issues as `none`, `minor`, `major`, or `critical`.
-5. Always produce an internal report using `summary.response.md`.
-6. If no major or critical issue exists, return `intervention_required: no`.
-7. If a major or critical issue exists, produce `intervention.response.md` with concrete regeneration instructions.
-8. The orchestrator must regenerate internally and show only the corrected answer to the human.
+4. Check approval routing:
+   - plan-option responses must ask the traveler to choose a plan or request changes
+   - selected-plan itinerary previews must ask a direct approval question
+   - short approval phrases must route to generation when a plan or itinerary is pending approval
+   - approved plans with no explicit format must default to local webpage article generation
+5. Check source display:
+   - normal traveler-facing answers must not include source lists or citation blocks unless the traveler asked for citations or the answer contains a high-risk claim that needs visible support
+   - internal provenance must not be exposed as routine chat noise
+6. Check generated-output routing:
+   - requested "article" should become a local webpage article unless the traveler asked for chat-only or Markdown-only
+   - after local webpage generation, the answer should include the local URL
+7. Classify issues as `none`, `minor`, `major`, or `critical`.
+8. Always produce an internal report using `summary.response.md`.
+9. If no major or critical issue exists, return `intervention_required: no`.
+10. If a major or critical issue exists, produce `intervention.response.md` with concrete regeneration instructions.
+11. The orchestrator must regenerate internally and show only the corrected answer to the human.
 
 ## Intervention Threshold
 
@@ -50,6 +61,9 @@ Intervene for:
 - contract-breaking response
 - missing important context
 - weak or wrong routing
+- missing approval prompt when a plan or itinerary is awaiting traveler decision
+- treating approval as conversation closure when generation should begin
+- failing to default approved plans to a local webpage article
 - repeating excluded examples as recommendations
 - recommending examples the human provided only as similarity references
 
@@ -59,6 +73,7 @@ Do not intervene for:
 - harmless style preferences
 - low-impact phrasing improvements
 - optional improvement ideas that do not affect correctness or routing
+- a short source mention requested by the traveler
 
 ## Report Storage
 

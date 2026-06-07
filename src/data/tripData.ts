@@ -1,5 +1,5 @@
-export type PlaceCategory = 'City' | 'Mountain' | 'Coast' | 'Heritage' | 'Goal Stop'
-export type BadgeType = 'Must not miss' | 'Optional / only if time' | null
+export type PlaceCategory = 'City' | 'Water' | 'Nature' | 'Heritage' | 'SUP'
+export type BadgeType = 'Imprescindible' | 'Opcional / si hay tiempo' | null
 
 export interface ScheduleItem {
   time: string
@@ -32,495 +32,379 @@ export interface Place {
 }
 
 export const heroChips = [
-  '5 days',
-  'By car',
-  'Nature + cities',
-  'Fixed hotels',
-  'Northern Spain',
-  'Puebla del Brollón goal stop'
+  '7 dias',
+  'Base en Cuenca',
+  'Auto desde Madrid',
+  'Trabajo hasta las 15 h',
+  'Agua todos los dias',
+  'SUP en Bolarque'
 ]
 
 export const routeStats = [
-  { label: 'Longest drive', value: 'Monday return to Madrid' },
-  { label: 'Most scenic day', value: 'Saturday' },
-  { label: 'Wildest nature', value: 'Somiedo' },
-  { label: 'Main goal', value: 'Puebla del Brollón' },
-  { label: 'Best city evening', value: 'León or Oviedo' }
+  { label: 'Dia mas acuatico', value: 'Sabado en Bolarque para SUP/kayak' },
+  { label: 'Mejor tarde corta', value: 'Villalba de la Sierra y El Tablazo' },
+  { label: 'Plan B facil', value: 'Paseo por el Jucar en Cuenca si cambia el clima' },
+  { label: 'Ritmo del viaje', value: 'Tardes cercanas entre semana, jornadas completas el fin de semana' }
 ]
 
 export const itinerary: ItineraryDay[] = [
   {
-    day: 'Wednesday',
-    base: 'León',
-    theme: 'Arrival and first contact with León',
-    drivingLevel: 'Medium-high',
-    approxDriveTime: '3.5–4 hours',
+    day: 'Miercoles 17 de junio',
+    base: 'Cuenca',
+    theme: 'Llegada desde Madrid y primer paseo junto al Jucar',
+    drivingLevel: 'Media',
+    approxDriveTime: 'Madrid-Cuenca: aprox. 2 h',
     scheduleItems: [
       {
-        time: '17:00–21:00',
-        title: 'Drive Madrid to León',
-        duration: 'Approx. 3.5–4 hours',
-        description: 'Leave Madrid after work and use the evening mainly to cover distance cleanly.'
+        time: 'Despues del trabajo',
+        title: 'Salida de Madrid hacia Cuenca',
+        duration: 'Aprox. 2 h de coche',
+        description:
+          'Conviene salir sin intentar sumar paradas. El objetivo del dia es instalarse, confirmar parking y dejar listo el ritmo de trabajo remoto.'
       },
       {
-        time: '21:00–23:00',
-        title: 'Walk León old town and Barrio Húmedo',
-        duration: 'About 2 hours',
-        description: 'Ease into the trip with a short walk, a simple tapas round, and the cathedral exterior at night.'
+        time: 'Tarde/noche',
+        title: 'Ribera del Jucar y playa artificial de Cuenca',
+        duration: '1-2 h',
+        description:
+          'Primer contacto con el agua del viaje: paseo suave por la ribera del Jucar, vistas hacia la ciudad antigua y cena sin alejarse demasiado del alojamiento.',
+        badgeType: 'Imprescindible'
       }
     ],
-    highlights: ['Barrio Húmedo', 'Plaza Mayor', 'León Cathedral exterior at night'],
-    why: 'Do not overplan this evening. The goal is to arrive, park, check in, and enjoy a simple first walk and tapas.'
+    highlights: ['Rio Jucar', 'playa artificial de Cuenca', 'casco historico al atardecer'],
+    why:
+      'El primer dia debe ser simple. Llegar descansados y ubicarse bien vale mas que forzar una excursion larga despues del viaje desde Madrid.',
+    notes: 'Si el alojamiento queda lejos del centro, prioricen aparcar una vez y moverse a pie para cenar.'
   },
   {
-    day: 'Thursday',
-    base: 'León',
-    theme: 'Historic León, with optional nearby excursion',
-    drivingLevel: 'Low to medium',
-    approxDriveTime: '0–3 hours depending on excursion',
+    day: 'Jueves 18 de junio',
+    base: 'Cuenca',
+    theme: 'Villalba de la Sierra y bano en El Tablazo',
+    drivingLevel: 'Baja',
+    approxDriveTime: 'Aprox. 35-45 min por tramo',
     scheduleItems: [
       {
-        time: '09:30–11:00',
-        title: 'León Cathedral',
-        duration: 'Spend 1–1.5 hours',
-        description: 'Prioritize the nave and stained glass while the day is still fresh.',
-        badgeType: 'Must not miss'
+        time: '15:30',
+        title: 'Salida hacia Villalba de la Sierra',
+        duration: '35-45 min',
+        description:
+          'Villalba es una de las escapadas mas eficientes desde Cuenca: poca conduccion, paisaje serrano y acceso rapido al Jucar.'
       },
       {
-        time: '11:15–12:30',
-        title: 'Basilica of San Isidoro and Royal Pantheon',
-        duration: 'Spend 1–1.25 hours',
-        description: 'A compact but very serious heritage stop that balances the cathedral well.'
+        time: '16:30-19:30',
+        title: 'El Tablazo y entorno del rio Jucar',
+        duration: '2-3 h',
+        description:
+          'Tarde de rio y posible bano en piscina natural si el estado del agua acompana. Lleven escarpines, toalla ligera y algo de merienda.',
+        badgeType: 'Imprescindible'
       },
       {
-        time: '12:30–14:00',
-        title: 'Old town walk',
-        duration: 'Spend 1–1.5 hours',
-        description: 'Plaza Mayor, Casa Botines exterior, and Palacio de los Guzmanes work well in one easy loop.'
-      },
-      {
-        time: '14:00–16:00',
-        title: 'Lunch in León',
-        duration: 'Spend 1.5–2 hours',
-        description: 'Keep lunch unhurried. León is one of the strongest food pauses of the trip.'
-      },
-      {
-        time: '16:15–19:30',
-        title: 'Optional excursion: Astorga or Las Médulas',
-        duration: 'Afternoon only',
-        description: 'Astorga is easier; Las Médulas is more dramatic but longer. Choose one according to energy.',
-        badgeType: 'Optional / only if time'
-      },
-      {
-        time: '20:30–23:00',
-        title: 'Dinner in León',
-        duration: 'Evening',
-        description: 'Return to the centre and keep the evening urban and relaxed.'
+        time: '20:00',
+        title: 'Regreso a Cuenca',
+        duration: '35-45 min',
+        description: 'Vuelta sin apurar la noche para sostener bien el trabajo del dia siguiente.'
       }
     ],
-    highlights: ['León Cathedral', 'San Isidoro', 'Casa Botines', 'Plaza Mayor'],
-    why: 'León deserves a full day. It is compact, rich in architecture, and one of the best food stops on the route.'
+    highlights: ['Villalba de la Sierra', 'El Tablazo', 'rio Jucar'],
+    why:
+      'Es la mejor tarde corta de agua real. Da sensacion de escapada sin exigir demasiada carretera despues de trabajar.',
+    notes: 'Si no hay condiciones para banarse, mantiene valor como paseo de rio y descanso en naturaleza.'
   },
   {
-    day: 'Friday',
-    base: 'Oviedo',
-    theme: 'Transfer to Asturias and Oviedo city',
-    drivingLevel: 'Low',
-    approxDriveTime: '1.5–1.75 hours',
+    day: 'Viernes 19 de junio',
+    base: 'Cuenca',
+    theme: 'Ventano del Diablo y Laguna de Una',
+    drivingLevel: 'Media',
+    approxDriveTime: 'Aprox. 1 h 45 min-2 h 15 min total',
     scheduleItems: [
       {
-        time: '09:00–10:45',
-        title: 'Drive León to Oviedo',
-        duration: 'Approx. 1.5–1.75 hours',
-        description: 'Short enough to avoid wasting the day, which is why the transfer works well here.'
+        time: '15:30',
+        title: 'Salida hacia el Ventano del Diablo',
+        duration: '35-45 min',
+        description:
+          'Parada corta y muy visual sobre la hoz del Jucar. Es una tarde de agua escenica: roca, mirador y rio al fondo.'
       },
       {
-        time: '11:00–13:00',
-        title: 'Oviedo old town',
-        duration: 'Spend 2 hours',
-        description: 'Cathedral square, the Fontán area, and the historic streets give Oviedo its tone quickly.'
+        time: '16:30-17:15',
+        title: 'Mirador del Ventano del Diablo',
+        duration: '30-45 min',
+        description:
+          'No hace falta alargarlo. El valor esta en la vista del canon y en conectar con la geografia de la Serrania.'
       },
       {
-        time: '13:00–14:30',
-        title: 'Lunch in Oviedo',
-        duration: 'Spend 1.5 hours',
-        description: 'A calm lunch keeps the day measured after changing hotel bases.'
-      },
-      {
-        time: '15:00–17:00',
-        title: 'Santa María del Naranco and San Miguel de Lillo',
-        duration: 'Spend 1.5–2 hours',
-        description: 'This is the key cultural contrast to León: intimate, hillside, and distinctly Asturian.'
-      },
-      {
-        time: '17:15–18:30',
-        title: 'Monte Naranco viewpoint',
-        duration: 'Spend 45–60 minutes',
-        description: 'Use the late afternoon light for a broad city view rather than adding more indoor visits.'
-      },
-      {
-        time: '20:30–23:00',
-        title: 'Cider dinner around Gascona',
-        duration: 'Evening',
-        description: 'Oviedo is at its best here: practical, elegant, and not overcomplicated.'
+        time: '17:30-19:30',
+        title: 'Paseo por la Laguna de Una',
+        duration: '1.5-2 h',
+        description:
+          'Paseo tranquilo junto a la laguna y el pueblo. No lo planteen como bano: es un espacio para caminar, observar aves y bajar el ritmo.',
+        badgeType: 'Imprescindible'
       }
     ],
-    highlights: ['Oviedo Cathedral', 'Plaza del Fontán', 'Naranco monuments', 'Gascona'],
-    why: 'Friday is kept efficient. Oviedo works well as a calm arrival day after the transfer from León.'
+    highlights: ['Ventano del Diablo', 'canon del Jucar', 'Laguna de Una'],
+    why:
+      'El viernes funciona como transicion: mas naturaleza que ciudad, pero sin gastar la energia que conviene reservar para Bolarque.',
+    notes: 'Ciudad Encantada puede entrar este dia solo si aceptan una tarde mas cargada.'
   },
   {
-    day: 'Saturday',
-    base: 'Oviedo',
-    theme: 'Picos de Europa, Covadonga, coast, and Asturian towns',
-    drivingLevel: 'Medium',
-    approxDriveTime: '4.5–5.5 hours',
+    day: 'Sabado 20 de junio',
+    base: 'Cuenca',
+    theme: 'Bolarque, SUP y kayak',
+    drivingLevel: 'Alta',
+    approxDriveTime: 'Aprox. 4 h-4 h 30 min total desde Cuenca',
     scheduleItems: [
       {
-        time: '08:00–09:30',
-        title: 'Drive Oviedo to Covadonga / Cangas de Onís area',
-        duration: 'Approx. 1.5 hours',
-        description: 'An early start matters because the mountain segment is the heart of the day.'
+        time: '08:00',
+        title: 'Salida temprano hacia Bolarque',
+        duration: 'Aprox. 2 h por tramo',
+        description:
+          'Este es el dia que conviene proteger. Salir temprano ayuda con accesos, calor, viento y disponibilidad de alquileres.'
       },
       {
-        time: '09:30–12:30',
-        title: 'Lakes of Covadonga',
-        duration: 'Spend 2.5–3 hours',
-        description: 'Give the lakes walking time instead of treating them as a viewpoint stop.',
-        badgeType: 'Must not miss'
+        time: '10:30-15:30',
+        title: 'SUP, kayak y bano en el embalse',
+        duration: '4-5 h',
+        description:
+          'Dia fuerte de agua: tabla de SUP, kayak, calas interiores y descanso junto al embalse. Revisen antes normas locales, acceso y reservas.',
+        badgeType: 'Imprescindible'
       },
       {
-        time: '12:45–13:30',
-        title: 'Sanctuary of Covadonga',
-        duration: 'Spend 45 minutes',
-        description: 'A shorter visit is enough after the lakes unless you want a longer heritage pause.'
-      },
-      {
-        time: '14:00–15:30',
-        title: 'Cangas de Onís',
-        duration: 'Spend 1–1.5 hours',
-        description: 'Best used for lunch and a short walk rather than extended sightseeing.'
-      },
-      {
-        time: '16:15–17:15',
-        title: 'Ribadesella short stop',
-        duration: 'Spend 45–60 minutes',
-        description: 'A clean seaside contrast if energy remains after the mountain section.',
-        badgeType: 'Optional / only if time'
-      },
-      {
-        time: '17:45–18:45',
-        title: 'Llanes short stop or coastal viewpoint',
-        duration: 'Spend 45–60 minutes',
-        description: 'Keep this flexible. It is the first item to drop if the day starts running late.',
-        badgeType: 'Optional / only if time'
-      },
-      {
-        time: '19:45–20:30',
-        title: 'Return to Oviedo',
-        duration: 'Evening drive',
-        description: 'If tired, skip Llanes and preserve the day rather than forcing the coast.'
+        time: '16:00-18:30',
+        title: 'Regreso tranquilo a Cuenca',
+        duration: 'Aprox. 2 h',
+        description:
+          'Despues de remar y estar al sol, no conviene sumar mas paradas. Cena facil en Cuenca y descanso.'
       }
     ],
-    highlights: ['Lakes of Covadonga', 'Sanctuary of Covadonga', 'Cangas de Onís', 'Ribadesella', 'Llanes'],
-    why: 'This is the strongest scenic day. It combines mountain lakes, Asturian identity, and a controlled taste of the coast.',
-    notes: 'If the day feels too full, choose either Ribadesella or Llanes, not both.'
+    highlights: ['Embalse de Bolarque', 'SUP', 'kayak', 'zona de bano'],
+    why:
+      'Bolarque es el mejor encaje del viaje para usar la tabla y pasar un dia completo en agua. Es largo desde Cuenca, por eso merece el sabado.',
+    notes: 'Confirmar acceso a la Playa de Bolarque, reservas de material y viento antes de salir.'
   },
   {
-    day: 'Sunday',
-    base: 'Lugo',
-    theme: 'Somiedo and Roman Lugo',
-    drivingLevel: 'High',
-    approxDriveTime: '5–5.25 hours',
+    day: 'Domingo 21 de junio',
+    base: 'Cuenca',
+    theme: 'Nacimiento del Rio Cuervo y Serrania fresca',
+    drivingLevel: 'Media-alta',
+    approxDriveTime: 'Aprox. 3 h 30 min-4 h total',
     scheduleItems: [
       {
-        time: '08:30–10:30',
-        title: 'Drive Oviedo to Somiedo Natural Park',
-        duration: 'Approx. 2 hours',
-        description: 'This is the longest Asturias detour, but it earns its place with stronger wild scenery.'
+        time: '08:30',
+        title: 'Salida hacia el Nacimiento del Rio Cuervo',
+        duration: 'Aprox. 1 h 45 min-2 h',
+        description:
+          'Dia de cascadas, sendero corto y aire de montana. Conviene ir por la manana para caminar con menos calor.'
       },
       {
-        time: '10:30–13:00',
-        title: 'Lagos de Saliencia or Lago de la Cueva area',
-        duration: 'Spend 2–2.5 hours',
-        description: 'Choose one coherent mountain area and walk it properly.',
-        badgeType: 'Must not miss'
+        time: '10:30-13:00',
+        title: 'Sendero del nacimiento y cascadas',
+        duration: '2-2.5 h',
+        description:
+          'El recorrido principal es breve y permite ver cascadas, vegetacion y formaciones de toba. No hace falta convertirlo en una ruta dura.',
+        badgeType: 'Imprescindible'
       },
       {
-        time: '13:00–14:15',
-        title: 'Simple mountain lunch near Pola de Somiedo',
-        duration: 'Spend 1–1.25 hours',
-        description: 'Keep it straightforward so the transfer to Galicia does not become rushed.'
-      },
-      {
-        time: '14:15–17:30',
-        title: 'Drive Somiedo to Lugo',
-        duration: 'Approx. 3–3.25 hours',
-        description: 'This is a transit-heavy afternoon, so leave enough buffer.'
-      },
-      {
-        time: '18:00–20:00',
-        title: 'Lugo Roman Wall and old town',
-        duration: 'Spend 1.5–2 hours',
-        description: 'An evening lap on the walls gives the city immediate shape.',
-        badgeType: 'Must not miss'
-      },
-      {
-        time: '20:30–22:30',
-        title: 'Dinner in Lugo',
-        duration: 'Evening',
-        description: 'Stay central and use Lugo as an atmospheric final urban base.'
+        time: '13:30-16:00',
+        title: 'Comida sencilla en ruta y regreso flexible',
+        duration: '2-3 h',
+        description:
+          'Si hay energia, pueden sumar un mirador serrano. Si no, vuelvan a Cuenca y dejen la tarde para descanso.'
       }
     ],
-    highlights: ['Somiedo', 'Pola de Somiedo', 'Lugo Roman Wall', 'Lugo old town'],
-    why: 'Somiedo adds the wildest mountain landscape of the trip before the route enters Galicia.'
+    highlights: ['Nacimiento del Rio Cuervo', 'cascadas', 'Serrania de Cuenca'],
+    why:
+      'Despues del sabado de SUP, este dia mantiene el agua como protagonista pero con un esfuerzo mas controlado.',
+    notes: 'Respeten pasarelas, senalizacion y zonas protegidas; es un espacio natural fragil.'
   },
   {
-    day: 'Monday',
-    base: 'Return to Madrid',
-    theme: 'Puebla del Brollón goal stop and return',
-    drivingLevel: 'High',
-    approxDriveTime: '6.25–6.75 hours plus optional viewpoint',
+    day: 'Lunes 22 de junio',
+    base: 'Cuenca',
+    theme: 'Lagunas de Canada del Hoyo',
+    drivingLevel: 'Baja-media',
+    approxDriveTime: 'Aprox. 1 h 20 min-1 h 40 min total',
     scheduleItems: [
       {
-        time: '08:30–09:45',
-        title: 'Drive Lugo to Puebla del Brollón / A Pobra do Brollón',
-        duration: 'Approx. 1–1.25 hours',
-        description: 'Go directly in the morning so the main purpose of the trip gets your best time.'
+        time: '15:30',
+        title: 'Salida hacia Canada del Hoyo',
+        duration: '35-45 min',
+        description:
+          'Escapada de tarde perfecta: cerca de Cuenca, visualmente distinta y con agua como paisaje principal.'
       },
       {
-        time: '09:45–12:00',
-        title: 'Puebla del Brollón town visit',
-        duration: 'Spend 2–2.25 hours',
-        description: 'Walk slowly, keep expectations local, and treat the town as the emotional centre of the route.',
-        badgeType: 'Must not miss'
+        time: '16:30-19:00',
+        title: 'Paseo por las lagunas visitables',
+        duration: '2-2.5 h',
+        description:
+          'Lagunas de origen karstico con colores cambiantes entre pinares. Tres lagunas son de acceso libre; otras requieren autorizacion previa.',
+        badgeType: 'Imprescindible'
       },
       {
-        time: '12:00–13:00',
-        title: 'Río Lor / Barxa de Lor area',
-        duration: 'Spend 45–60 minutes',
-        description: 'This is where the rural setting becomes legible: valley, river, and small-scale landscape.'
-      },
-      {
-        time: '13:00–14:15',
-        title: 'Lunch in Monforte de Lemos or nearby',
-        duration: 'Spend 1–1.25 hours',
-        description: 'Use Monforte as a practical lunch anchor before the long return.'
-      },
-      {
-        time: '14:15–15:15',
-        title: 'Optional Ribeira Sacra viewpoint',
-        duration: 'Only if time and energy allow',
-        description: 'Worth it for a final valley view, but not if it turns the Madrid drive into a grind.',
-        badgeType: 'Optional / only if time'
-      },
-      {
-        time: '15:15–20:30/21:00',
-        title: 'Return to Madrid',
-        duration: 'Approx. 5–5.5 hours',
-        description: 'This is the longest haul of the trip, so protect your departure time.'
+        time: '19:30',
+        title: 'Regreso a Cuenca',
+        duration: '35-45 min',
+        description:
+          'Ultima noche completa en Cuenca: buena ocasion para cenar con calma en el casco antiguo o la parte baja.'
       }
     ],
-    highlights: ['A Pobra do Brollón', 'Río Lor', 'Barxa de Lor', 'Monforte de Lemos'],
-    why: 'Puebla del Brollón is the goal of the trip. It should be visited slowly, not treated as a roadside stop.'
+    highlights: ['Lagunas de Canada del Hoyo', 'pinares', 'paisaje karstico'],
+    why:
+      'Es una tarde de agua tranquila, sin bano ni SUP, que suma variedad natural sin romper el ritmo laboral.',
+    notes: 'No improvisar accesos privados. Usar solo zonas permitidas o gestionar autorizacion si quieren ver mas lagunas.'
+  },
+  {
+    day: 'Martes 23 de junio',
+    base: 'Regreso a Madrid',
+    theme: 'Buendia, Ruta de las Caras y embalse',
+    drivingLevel: 'Media',
+    approxDriveTime: 'Cuenca-Buendia-Madrid: aprox. 3 h 30 min-4 h total',
+    scheduleItems: [
+      {
+        time: 'Manana',
+        title: 'Check-out y salida hacia Buendia',
+        duration: 'Aprox. 1 h 15 min-1 h 30 min',
+        description:
+          'Buen cierre porque queda orientado hacia Madrid y mantiene el hilo del viaje: agua, paisaje y una ruta corta.'
+      },
+      {
+        time: 'Media manana',
+        title: 'Ruta de las Caras junto al embalse',
+        duration: '1-1.5 h',
+        description:
+          'Paseo facil de unos 2.5 km entre pinar, esculturas y vistas al pantano de Buendia. Ideal para no terminar agotados.',
+        badgeType: 'Imprescindible'
+      },
+      {
+        time: 'Tarde',
+        title: 'Comida y regreso a Madrid',
+        duration: 'Aprox. 2 h hasta Madrid desde la zona',
+        description:
+          'Dejen margen para volver sin prisa. Si hace mucho calor, adelanten la ruta y coman despues.'
+      }
+    ],
+    highlights: ['Embalse de Buendia', 'Ruta de las Caras', 'pinares'],
+    why:
+      'Cierra el viaje con agua y una caminata facil, sin anadir una jornada demasiado exigente antes de volver a Madrid.',
+    notes: 'Si prefieren menos coche el ultimo dia, pueden quedarse en Cuenca y hacer solo paseo por el Jucar.'
   }
 ]
 
 export const places: Place[] = [
   {
-    name: 'León',
-    categories: ['City', 'Heritage'],
-    bestAttractions: [
-      'León Cathedral',
-      'Basilica of San Isidoro',
-      'Royal Pantheon',
-      'Casa Botines',
-      'Barrio Húmedo',
-      'Plaza Mayor'
-    ],
+    name: 'Cuenca capital',
+    categories: ['City', 'Water', 'Heritage'],
+    bestAttractions: ['Ribera del Jucar', 'playa artificial', 'Casas Colgadas', 'puente de San Pablo', 'casco historico'],
     whyImportant:
-      'One of the strongest historic-city stops in northern Spain, combining Gothic architecture, Romanesque heritage, tapas culture, and a walkable old town.',
-    importantFact:
-      'León Cathedral is often called the “House of Light” because of its exceptional stained-glass windows.',
-    recommendedTime: 'Full day or 1 long evening + 1 morning',
+      'Es la base logica del viaje: combina ciudad, cenas, servicios, alojamiento con wifi y salidas rapidas hacia la Serrania.',
+    importantFact: 'La ciudad antigua se levanta entre las hoces del Jucar y del Huecar.',
+    recommendedTime: 'Base de 6 noches + paseos de tarde',
+    badgeType: 'Imprescindible'
+  },
+  {
+    name: 'Villalba de la Sierra y El Tablazo',
+    categories: ['Water', 'Nature'],
+    bestAttractions: ['rio Jucar', 'El Tablazo', 'Ventano del Diablo cercano', 'rutas serranas'],
+    whyImportant:
+      'La mejor escapada corta para una tarde de agua real despues de trabajar, con poca carretera desde Cuenca.',
+    importantFact: 'El Tablazo se presenta como piscina natural de verano en el entorno del Jucar.',
+    recommendedTime: '2-3 h por la tarde',
+    badgeType: 'Imprescindible'
+  },
+  {
+    name: 'Ventano del Diablo',
+    categories: ['Water', 'Nature'],
+    bestAttractions: ['mirador sobre el Jucar', 'canon fluvial', 'paisaje karstico'],
+    whyImportant:
+      'Da una lectura inmediata de la Serrania: el rio abajo, la roca alrededor y una parada corta con mucha fuerza visual.',
+    importantFact: 'El mirador se asoma a la hoz del Jucar en Villalba de la Sierra.',
+    recommendedTime: '30-45 min',
     badgeType: null
   },
   {
-    name: 'Somiedo',
-    categories: ['Mountain'],
-    bestAttractions: [
-      'Lagos de Saliencia',
-      'Lago del Valle',
-      'Pola de Somiedo',
-      'Brañas with teitos',
-      'Mountain viewpoints'
-    ],
+    name: 'Laguna de Una',
+    categories: ['Water', 'Nature'],
+    bestAttractions: ['laguna', 'paseo junto al agua', 'observacion de aves', 'pueblo de Una'],
     whyImportant:
-      'The best wild mountain nature stop in the itinerary. Quieter than Covadonga, with glacial lakes, high pastures, and traditional Asturian mountain landscapes.',
-    importantFact:
-      'Somiedo is one of the most important brown bear territories in Spain, although sightings are rare.',
-    recommendedTime: 'Half day to long half day',
-    badgeType: 'Must not miss'
+      'Aporta una tarde tranquila de agua escenica y naturaleza sin necesidad de convertir el plan en una ruta larga.',
+    importantFact: 'La visita debe plantearse como paseo y observacion; no como zona de bano.',
+    recommendedTime: '1.5-2 h',
+    badgeType: 'Imprescindible'
   },
   {
-    name: 'Oviedo',
-    categories: ['City', 'Heritage'],
-    bestAttractions: [
-      'Oviedo Cathedral',
-      'Old town',
-      'Plaza del Fontán',
-      'Gascona cider street',
-      'Santa María del Naranco',
-      'San Miguel de Lillo',
-      'Monte Naranco'
-    ],
+    name: 'Embalse de Bolarque',
+    categories: ['Water', 'Nature', 'SUP'],
+    bestAttractions: ['SUP', 'kayak', 'bano', 'calas interiores', 'rutas por el embalse'],
     whyImportant:
-      'Elegant capital of Asturias, good for architecture, food, cider culture, and pre-Romanesque heritage.',
-    importantFact:
-      'The pre-Romanesque monuments around Oviedo are among Asturias’ most distinctive cultural landmarks.',
-    recommendedTime: '1 day or 1 afternoon + evening',
+      'Es el dia fuerte para tabla de SUP y actividades acuaticas. Merece reservarse el sabado completo.',
+    importantFact: 'En temporada alta puede haber control de entrada en la Playa de Bolarque.',
+    recommendedTime: 'Dia completo',
+    badgeType: 'Imprescindible'
+  },
+  {
+    name: 'Nacimiento del Rio Cuervo',
+    categories: ['Water', 'Nature'],
+    bestAttractions: ['cascadas', 'sendero del nacimiento', 'pasarelas', 'bosque serrano'],
+    whyImportant:
+      'Cambia el registro del viaje: de embalse y rio a cascadas y montana fresca.',
+    importantFact: 'El acceso principal parte del aparcamiento del Monumento Natural y el sendero principal es corto.',
+    recommendedTime: '2-3 h en destino',
+    badgeType: 'Imprescindible'
+  },
+  {
+    name: 'Lagunas de Canada del Hoyo',
+    categories: ['Water', 'Nature'],
+    bestAttractions: ['lagunas de colores', 'pinares', 'paisaje karstico', 'senderos cortos'],
+    whyImportant:
+      'Una escapada muy visual para tarde laboral, con agua como paisaje y poca exigencia fisica.',
+    importantFact: 'Tres lagunas son de acceso libre; otras requieren autorizacion previa.',
+    recommendedTime: '2-2.5 h',
     badgeType: null
   },
   {
-    name: 'Covadonga',
-    categories: ['Mountain', 'Heritage'],
-    bestAttractions: ['Sanctuary of Covadonga', 'Holy Cave', 'Basilica', 'Lakes of Covadonga: Enol and Ercina'],
+    name: 'Buendia y Ruta de las Caras',
+    categories: ['Water', 'Nature', 'Heritage'],
+    bestAttractions: ['embalse de Buendia', 'Ruta de las Caras', 'pinar', 'esculturas en roca'],
     whyImportant:
-      'One of Asturias’ symbolic places, combining religious history, mountain scenery, and access to the Picos de Europa landscape.',
-    importantFact:
-      'Covadonga is closely tied to the origin story of the Kingdom of Asturias.',
-    recommendedTime: 'Half day',
-    badgeType: 'Must not miss'
-  },
-  {
-    name: 'Gijón',
-    categories: ['City', 'Coast'],
-    bestAttractions: [
-      'Cimavilla',
-      'Playa de San Lorenzo',
-      'Cerro de Santa Catalina',
-      'Elogio del Horizonte',
-      'Marina',
-      'Cider houses'
-    ],
-    whyImportant:
-      'The best urban-coastal contrast to Oviedo, with beach, old fishing-quarter atmosphere, and a relaxed seaside identity.',
-    importantFact:
-      'Elogio del Horizonte by Eduardo Chillida is one of Gijón’s modern symbols.',
-    recommendedTime: 'Half day',
-    badgeType: null
-  },
-  {
-    name: 'Ribadesella',
-    categories: ['Coast', 'Heritage'],
-    bestAttractions: [
-      'Santa Marina beach',
-      'Old town',
-      'Tito Bustillo Cave',
-      'Sella River estuary',
-      'Ermita de Guía viewpoint'
-    ],
-    whyImportant:
-      'Excellent coastal stop with beach scenery, river views, and prehistoric heritage.',
-    importantFact: 'Tito Bustillo Cave contains major Paleolithic cave art.',
-    recommendedTime: '45–90 minutes',
-    badgeType: 'Optional / only if time'
-  },
-  {
-    name: 'Llanes',
-    categories: ['Coast', 'City'],
-    bestAttractions: [
-      'Old town',
-      'Port',
-      'Cubes of Memory',
-      'Paseo de San Pedro',
-      'Playa de Toró',
-      'Nearby Gulpiyuri beach',
-      'Nearby Bufones de Pría'
-    ],
-    whyImportant:
-      'One of Asturias’ prettiest coastal towns, with medieval streets, beaches, cliffs, and fishing-port character.',
-    importantFact:
-      'Playa de Gulpiyuri, near Llanes, is an inland beach connected to the sea by underground channels.',
-    recommendedTime: '45–90 minutes',
-    badgeType: 'Optional / only if time'
-  },
-  {
-    name: 'Cangas de Onís',
-    categories: ['Mountain', 'City'],
-    bestAttractions: ['Roman Bridge', 'Chapel of Santa Cruz', 'Sella River', 'Market area', 'Access to Covadonga and Picos de Europa'],
-    whyImportant:
-      'Strategic town for visiting Covadonga and the eastern Asturian mountains. Good for lunch and a short walk.',
-    importantFact: 'The famous “Roman Bridge” is actually medieval.',
-    recommendedTime: '1–1.5 hours',
-    badgeType: null
-  },
-  {
-    name: 'Lugo',
-    categories: ['City', 'Heritage'],
-    bestAttractions: ['Roman Wall', 'Lugo Cathedral', 'Old town', 'Plaza Mayor', 'Roman baths', 'Miño River walk'],
-    whyImportant:
-      'Essential Galicia stop for Roman heritage. Compact, atmospheric, and good for evening tapas.',
-    importantFact:
-      'Lugo’s Roman Wall is the only complete Roman city wall still preserved around an urban centre.',
-    recommendedTime: 'Evening + overnight',
-    badgeType: 'Must not miss'
-  },
-  {
-    name: 'Puebla del Brollón / A Pobra do Brollón',
-    categories: ['Goal Stop', 'Heritage', 'Mountain'],
-    bestAttractions: [
-      'Town centre',
-      'Local church area',
-      'Río Lor',
-      'Barxa de Lor',
-      'Vilachá wine-cellar area',
-      'Rural roads toward Ribeira Sacra'
-    ],
-    whyImportant:
-      'The purpose of the trip. Its value is rural Galicia, local identity, quiet landscapes, river valleys, and personal connection rather than mass-tourism monuments.',
-    importantFact:
-      'A Pobra do Brollón sits in southern Lugo near Ribeira Sacra, where river valleys and small-scale wine culture define the territory.',
-    recommendedTime: 'Meaningful half day',
-    badgeType: 'Must not miss'
+      'Cierra el viaje con un paseo facil junto al embalse y queda bien orientado para volver a Madrid.',
+    importantFact: 'La Ruta de las Caras es un recorrido circular sencillo de unos 2.5 km.',
+    recommendedTime: '1-2 h + comida',
+    badgeType: 'Imprescindible'
   }
 ]
 
 export const overviewText =
-  'This itinerary is designed around fixed hotel bases: two nights in León, two nights in Oviedo, and the final night in Lugo. The route avoids unnecessary backtracking by grouping León sightseeing first, Asturias from Oviedo, and Galicia from Lugo. Puebla del Brollón is placed on Monday morning so it receives proper time before the return to Madrid.'
+  'Este articulo convierte Cuenca en una base de trabajo remoto y escapadas de agua. La pareja trabaja hasta las 15 h entre semana, asi que las tardes se reservan para rios, lagunas y miradores cercanos. El fin de semana concentra los planes mas largos: Bolarque para SUP/kayak y el Nacimiento del Rio Cuervo para cascadas y Serrania.'
 
 export const drivingNotes = [
   {
-    title: 'Why the hotel pattern works',
-    text: 'The route is efficient because each base city covers a different cluster: León for architecture and food, Oviedo for Asturias, and Lugo for the final Galicia segment. That keeps unpacking limited and daily driving more intentional.'
+    title: 'Por que Cuenca capital funciona como base',
+    text: 'Da servicios, cenas, parking y mejor probabilidad de wifi que una base rural. Tambien permite salir rapido hacia Villalba, Una, Canada del Hoyo y la Serrania despues de trabajar.'
   },
   {
-    title: 'Where not to force extra stops',
-    text: 'Saturday is the easiest day to overload. If the mountain part runs long, keep Covadonga and Cangas de Onís, then choose Ribadesella or Llanes rather than trying to complete the whole coast loop.'
+    title: 'Donde proteger energia',
+    text: 'El sabado de Bolarque es el dia mas largo y mas expuesto a sol, viento y accesos. Conviene reservarlo, salir temprano y no sumar otra parada al regreso.'
   },
   {
-    title: 'The hardest logistics window',
-    text: 'Sunday afternoon and Monday evening are the true long-transfer periods. Protect those segments with simple lunches, fewer extras, and realistic departure times.'
+    title: 'Agua no siempre significa bano',
+    text: 'El Tablazo y Bolarque son los dias mas claros para bano o SUP. Una y Canada del Hoyo deben tratarse como agua paisajistica y espacios naturales a respetar.'
   },
   {
-    title: 'Puebla del Brollón logic',
-    text: 'Putting A Pobra do Brollón on Monday morning is the right tradeoff. It prevents the stop from becoming a rushed detour and gives the final destination proper attention before the long return to Madrid.'
+    title: 'Plan B por calor o tormenta',
+    text: 'Si una tarde se complica, bajen intensidad: paseo por el Jucar en Cuenca, cena temprana y mover la escapada al dia siguiente. La ruta esta pensada para admitir cambios.'
   }
 ]
 
 export const localTips = [
-  'León and Oviedo both reward evening walking more than aggressive museum scheduling. Leave room for tapas and street-level atmosphere.',
-  'Covadonga and Somiedo are stronger when treated as walking landscapes, not windshield viewpoints. Wear proper shoes and keep weather flexibility.',
-  'If Asturias turns wet or visibility is poor, Gijón is the cleanest coast-focused fallback from Oviedo. It is easier and less fatiguing than forcing both Ribadesella and Llanes.',
-  'In Asturias, lunch can easily run long. Build around that reality instead of assuming every stop will be quick.',
-  'For mountain days, start with a full tank and keep water in the car. Remote sections are the least forgiving part of the route.',
-  'Lugo is compact enough for a low-effort arrival evening, which matters after the Somiedo transfer.',
-  'In Puebla del Brollón, the appeal is quiet territory, river valleys, and local texture. It should feel slower than the rest of the route.'
+  'Lleven siempre en el auto banador, toalla ligera, escarpines, gorra, protector solar y una bolsa seca para movil y llaves.',
+  'Para Bolarque, revisen acceso, reservas de material, viento y normas locales antes de salir desde Cuenca.',
+  'En Laguna de Una y Canada del Hoyo, prioricen senderos permitidos y observacion tranquila. No fuercen bano ni accesos privados.',
+  'Si quieren meter Ciudad Encantada, el hueco mas razonable es el viernes, junto con Ventano del Diablo, aceptando una tarde mas cargada.',
+  'Las comidas de fin de semana deberian ser sencillas. El objetivo es sostener energia para conducir y disfrutar el agua, no encadenar sobremesas largas.',
+  'Cuenca de noche merece paseos cortos: puente de San Pablo, casco historico y ribera funcionan mejor que intentar otra excursion despues de cenar.'
 ]
 
 export const navItems = [
-  { label: 'Overview', href: '#overview' },
-  { label: 'Itinerary', href: '#itinerary' },
-  { label: 'Places', href: '#places' },
-  { label: 'Driving Notes', href: '#driving-notes' },
-  { label: 'Local Tips', href: '#local-tips' }
+  { label: 'Resumen', href: '#overview' },
+  { label: 'Itinerario', href: '#itinerary' },
+  { label: 'Lugares', href: '#places' },
+  { label: 'Conduccion', href: '#driving-notes' },
+  { label: 'Tips', href: '#local-tips' }
 ]

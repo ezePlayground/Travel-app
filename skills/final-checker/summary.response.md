@@ -6,10 +6,12 @@
 - Revision ID (`revision_id`): [revision-... / none]
 - Status: [approved / revisions requested / pending]
 - Artifact reviewed: [value]
+- Local server URL reviewed: [URL / not applicable]
 
 ## Human Response
 
 - Approval: [yes / no]
+- Approval phrase matched: [yes/no/not applicable]
 - Main feedback: [summary]
 
 ## Change Request

@@ -24,6 +24,16 @@
 - Issue description: [specific issue or none]
 - Required correction: [specific correction or none]
 
+## Flow Checks
+
+- Explicit next action present: [yes/no/not applicable]
+- Plan selection prompt present when needed: [yes/no/not applicable]
+- Itinerary approval prompt present when needed: [yes/no/not applicable]
+- Approval phrase routed correctly: [yes/no/not applicable]
+- Default webpage article generation applied when approved: [yes/no/not applicable]
+- Source list hidden unless requested: [yes/no/not applicable]
+- Local URL included after webpage generation: [yes/no/not applicable]
+
 ## Framework Improvement
 
 - Weak spots: [list or none]

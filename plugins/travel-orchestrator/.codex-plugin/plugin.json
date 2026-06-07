@@ -10,12 +10,12 @@
   "interface": {
     "displayName": "Travel Orchestrator",
     "shortDescription": "Plan and generate travel itineraries through the orchestrator",
-    "longDescription": "Provides a slash command and skills for guided travel planning, itinerary generation, validation, adjustment, and internal interaction review.",
+    "longDescription": "Provides raw-idea intake, a slash command, and repo-local skills for guided travel planning, itinerary generation, validation, adjustment, and internal interaction review.",
     "developerName": "Ezequiel Vargas",
     "category": "Productivity",
     "capabilities": ["Interactive"],
     "defaultPrompt": [
-      "Start a travel plan with /new-idea"
+      "Type a travel idea in plain language, such as \"I want a 5-day road trip in northern Spain\", and the orchestrator will start from the repo-local skills/orchestrator/new-idea/SKILL.md flow. You can also use /new-idea."
     ]
   }
 }

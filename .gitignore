@@ -5,4 +5,4 @@ dist/
 .env
 .env.*
 !.env.example
-
+skills/interaction-reviewer/reports/*.md

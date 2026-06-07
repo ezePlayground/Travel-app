@@ -41,8 +41,11 @@ Do not use this skill for purely visual or phrasing-only changes.
 6. Apply traveler, energy, transport, budget, or accessibility changes only to the relevant segment IDs when scoped.
 7. Preserve as much of the trip intent as possible while honoring the new constraint.
 8. Mark what changed, what stayed fixed, and what needs regeneration downstream.
-9. Produce the adjusted itinerary version using `summary.response.md`.
-10. If the request is too vague to implement safely, use `missing-input.response.md`.
+9. If the adjusted itinerary is ready for traveler review, ask a direct approval question and mark the state as `pending_generation_approval`.
+10. If the traveler approves an adjusted itinerary with a short phrase such as "ok", "approved", "looks good", "esta bien", "esta bien gracias", "vamos", or "perfecto", route to `generation`.
+11. If no output format was specified after approval, default to a local webpage article.
+12. Produce the adjusted itinerary version using `summary.response.md`.
+13. If the request is too vague to implement safely, use `missing-input.response.md`.
 
 ## Adjustment Rules
 
@@ -59,6 +62,7 @@ Do not use this skill for purely visual or phrasing-only changes.
 - Use `missing-input.response.md` when the request is too ambiguous to translate into itinerary logic.
 - Use `summary.response.md` when the new itinerary version is ready for regeneration.
 - Include `revision_type`, `requires_regeneration`, and `requires_revalidation` so mixed revisions can continue through generation.
+- Include approval state: `pending_generation_approval`, `approved_for_generation`, or `needs_changes`.
 
 ## Guardrails
 

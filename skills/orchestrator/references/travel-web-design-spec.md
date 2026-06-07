@@ -9,6 +9,7 @@ This file is the canonical design extraction from the current local travel webpa
 - Feels like a premium practical travel guide, not a SaaS dashboard.
 - Visual hierarchy is driven by large serif headings, restrained metadata labels, and generous spacing.
 - The system should support long-form itinerary content without becoming visually dense.
+- Generated trip articles should be scan-first: avoid duplicated summary blocks, stale copy from previous trips, and long tables for day-by-day content.
 
 ## Brandless Visual Identity
 
@@ -266,31 +267,29 @@ Sections in the current implementation:
 
 ## Itinerary Presentation
 
-Desktop pattern:
+Default pattern:
 
-- large rounded white table container
-- dark forest header row
-- uppercase small header text with tracking
-- alternating warm row backgrounds
-- schedule column uses left-border timeline feel with terracotta border
-- summary/why column uses dark blue/forest gradient callout box
-
-Mobile pattern:
-
-- each day becomes a `details/summary` accordion card
-- rounded medium-large container
-- header shows day label, serif day title, theme, base city, and driving level
-- inside content shows small metadata chips, schedule cards, and a final gradient rationale card
+- use compact day cards on all viewport sizes
+- show the main stop, timing, drive estimate, and activity chips first
+- place the full schedule, rationale, and adjustment notes inside a `details/summary` block
+- use a responsive card grid on desktop and a single-column stack on mobile
+- avoid large desktop itinerary tables unless the user explicitly asks for a comparison-heavy printable table
 
 Badge system:
 
-- `Must not miss`
+- required / must-do badge
   - terracotta fill
   - white text
-- `Optional / only if time`
+- optional badge
   - pale slate/blue background
   - slateblue text
   - sometimes bordered variant
+
+Density rules:
+
+- keep first-scan day cards concise
+- avoid repeating the same route facts in hero, overview, and support cards
+- if a section repeats content already shown elsewhere, remove it or make it more specific
 
 ## Places Presentation
 
@@ -321,13 +320,11 @@ Category gradient mapping:
 - `Heritage`: terracotta to stonepaper to white
 - `Goal Stop`: forest to terracotta to stonepaper
 
-Comparison table:
+Comparison tables:
 
-- editorial table, not dashboard grid
-- rounded white shell
-- calm stonepaper table header
-- alternating light rows
-- compact badge display inside cells when needed
+- do not include a places comparison table by default
+- preserve activity/category filters when they help scanning
+- only add comparison tables when the user explicitly asks for side-by-side decision support
 
 ## Support Sections
 
