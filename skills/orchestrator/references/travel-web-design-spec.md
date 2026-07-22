@@ -7,6 +7,7 @@ This file is the canonical design extraction from the current local travel webpa
 - Editorial travel article first, utility second.
 - Warm, polished, readable, modern, and calm.
 - Feels like a premium practical travel guide, not a SaaS dashboard.
+- Feels like a real travel blog: useful route logic, meaningful place photography, concise local context, and practical tips without marketing-page framing.
 - Visual hierarchy is driven by large serif headings, restrained metadata labels, and generous spacing.
 - The system should support long-form itinerary content without becoming visually dense.
 - Generated trip articles should be scan-first: avoid duplicated summary blocks, stale copy from previous trips, and long tables for day-by-day content.
@@ -154,8 +155,12 @@ Section intro pattern:
 Grid behavior:
 
 - hero: `lg:grid-cols-[1.2fr_0.8fr]`
+- place detail hero: `lg:grid-cols-[0.95fr_1.05fr]`
 - overview: `lg:grid-cols-[1.15fr_0.85fr]`
 - places grid: `md:grid-cols-2`, `xl:grid-cols-3`
+- place detail info grid: `lg:grid-cols-3`
+- place detail food row: `lg:grid-cols-[0.95fr_1.05fr]`
+- place detail gallery grid: `md:grid-cols-3`
 - local tips grid: `md:grid-cols-2`
 - driving notes grid: `md:grid-cols-2`
 
@@ -265,13 +270,30 @@ Sections in the current implementation:
 - Driving Notes
 - Local Tips
 
+## Locked Webpage Archetype
+
+Default local webpage article structure:
+
+- sticky header with brand/title link, section anchors, and print action
+- editorial hero with route badge, title, subtitle, metadata chips, primary route-stat card, and secondary support card
+- overview section with the approved trip logic and compact supporting stats
+- itinerary section using compact expandable day cards
+- places section using filterable real-image cards
+- day detail pages with app-provided map panels when the itinerary has mapped stops
+- driving/logistics notes as a compact note grid
+- local tips as a warm rounded shell with smaller white tip cards
+- quiet footer
+
+Do not replace this structure with a landing page, dashboard, marketing hero, huge full-screen splash, map-first app, or generic photo gallery unless the human explicitly requests a different product type. Future webpage generation should adapt content inside this archetype rather than inventing a new visual system.
+
 ## Itinerary Presentation
 
 Default pattern:
 
 - use compact day cards on all viewport sizes
 - show the main stop, timing, drive estimate, and activity chips first
-- place the full schedule, rationale, and adjustment notes inside a `details/summary` block
+- when day detail pages are enabled, make "See day detail" a route action to `/days/{day_slug}` instead of an inline expansion
+- if no day detail page is enabled, place the full schedule, rationale, and adjustment notes inside a `details/summary` block
 - use a responsive card grid on desktop and a single-column stack on mobile
 - avoid large desktop itinerary tables unless the user explicitly asks for a comparison-heavy printable table
 
@@ -291,6 +313,54 @@ Density rules:
 - avoid repeating the same route facts in hero, overview, and support cards
 - if a section repeats content already shown elsewhere, remove it or make it more specific
 
+## Day Detail Page And Map Pattern
+
+Use this pattern when the human wants to inspect each itinerary day in detail or when day maps are included.
+
+Route and behavior:
+
+- route format: `/days/{day_slug}`
+- the day card action label remains "See day detail"
+- browser back must work
+- header links should return to the main itinerary anchors
+- include a clear back button near the top, styled as a rounded white/translucent editorial chip
+
+Detail page composition:
+
+- editorial hero band uses `bg-gradient-to-br from-stonepaper via-white to-mist/70`
+- left hero column contains day number, date, theme, base, drive level, and drive estimate
+- right hero column contains map summary, map mode, and pinned-place count
+- main body uses a two-column layout on desktop:
+  - schedule and why-it-works cards on the left
+  - app-provided map, map validation, and not-pinned notes on the right
+- mobile layout stacks schedule first, then map and validation details
+
+Map panel rules:
+
+- the map is provided by the app; do not require traveler import steps
+- default V1 is an in-app interactive map using real map tiles, not Google My Maps manual import
+- the initial viewport must fit the active day's useful pins so the map works as day orientation, not a zoomed-out destination overview
+- include an explicit way to refit the active day and an explicit way to expand to the full trip context
+- travelers may add their own map pins from the UI; these must be visibly distinct from orchestrator-validated itinerary markers and treated as traveler notes
+- active day markers should be visually stronger than trip-context markers
+- trip-context markers may remain visible to orient the traveler, but they must still pass itinerary relevance validation
+- strict itinerary days use numbered markers and a connecting route line
+- flexible day layers show only grouped markers without route lines or implied ordering
+- flexible day layers must still pin every concrete option named for that day; flexibility changes sequencing, not marker coverage
+- empty/flexible days may show a clear "not pinned yet" state only when no concrete, approved, mappable day option exists
+- markers link to a lookup URL where useful, but the app remains the primary map surface
+
+Map accuracy rules:
+
+- apply `day-map-generation-contract.md` before implementation and validation
+- every marker must map to an approved `stop_id`, approved day activity, or explicitly documented day option
+- every concrete place mentioned in the active day's schedule, options, place-card context, or detail-page copy must be pinned on that day, unless it is explicitly listed in not-pinned notes with a defensible reason
+- every marker must include a relevance reason explaining why it belongs to that day
+- every marker must include coordinate confidence and a coordinate source or lookup URL
+- reject markers that are unrelated to the selected trip, assigned to the wrong day, generic destination centers, vague base placeholders, unrelated businesses, hotels, beach clubs, parking lots, or popular places that conflict with the trip profile
+- if coordinates are missing, ambiguous, or only approximate for a vague idea, exclude the marker and list it in the not-pinned notes
+- the displayed pinned-place count must match the active-day payload
+
 ## Places Presentation
 
 Filter toolbar:
@@ -302,23 +372,90 @@ Filter toolbar:
 Place cards:
 
 - rounded medium-large white cards
-- top visual band is a gradient block with category-dependent palette
-- category chips sit inside the visual header
-- optional badge sits at lower edge of the visual header
+- card is an interactive guide entry point when a place detail page exists
+- whole card should be clickable and keyboard-openable, with a visible focus state and a secondary text action such as "Open place guide"
+- top visual area uses a real travel photo, not a decorative gradient-only block, when the deliverable is a webpage or webpage article
+- photo area uses a stable `4:3` aspect ratio with `object-cover`, lazy loading, and a subtle category gradient overlay only for readability
+- category chips sit inside the photo header
+- optional badge sits at lower edge of the photo header
 - card body uses:
   - serif place name
   - small slateblue metadata line
   - body paragraph
   - attraction chip cloud
   - fact blockquote with terracotta left border
+  - short research-backed note when useful
+  - unobtrusive image source or attribution line when required
+
+Travel blog image card pattern:
+
+- images should make the page feel like a practical travel blog where every photo helps the traveler understand the actual stop
+- each major place card should show the exact place named on the card whenever possible
+- use a nearby-area image only when the exact place has no license-safe image and the card copy clearly represents that broader area
+- use a representative-area image only for cards that are intentionally broad, such as "quiet north coves" or "Tramuntana viewpoints"
+- reject generic beach, street, skyline, food, resort, pool, hotel, aerial, or mood-only images when they do not show the stop or area the traveler would actually visit
+- reject images that are dark, blurred, heavily cropped away from the landmark, watermarked, logo-based, AI-generated, or location-ambiguous
+- if a precise license-safe image cannot be found, either choose a more specific nearby stop with a valid image or block the image payload instead of using a vague photo
+- alt text must name the place or represented area and describe the visible scene
+- attribution should be quiet, below the card body, and must not compete with the travel copy
+
+## Place Detail Page Pattern
+
+Use this pattern when the webpage includes clickable key place cards or when the human asks for richer place pages.
+
+Route and behavior:
+
+- route format: `/places/{place_slug}`
+- use lightweight app routing or the existing router; browser back must work
+- header links should return to the main itinerary anchors
+- include a clear back button near the top, styled as a rounded white/translucent editorial chip
+- unknown place slugs should not crash the page
+
+Detail page composition:
+
+- editorial hero band uses `bg-gradient-to-br from-stonepaper via-white to-mist/70`
+- left hero column contains:
+  - back button
+  - terracotta uppercase kicker
+  - large serif title
+  - readable intro paragraph
+  - rounded white/translucent visit-style note
+- right hero column contains:
+  - rounded `[2rem]` image card with the place's primary real image
+  - three quick facts in small `stonepaper` cards
+- first content band uses three cards:
+  - What to do
+  - What to see
+  - Surprising history
+- second content band uses two cards:
+  - Where to eat
+  - What to eat
+- useful-data band uses the same warm rounded shell language as Local Tips:
+  - terracotta eyebrow
+  - serif heading
+  - white tip cards
+  - forest data cards for short practical facts
+- gallery section uses three real travel images:
+  - stable `4:3` crops
+  - concise captions
+  - quiet attribution/source line
+
+Detail content rules:
+
+- detail pages should make the place more actionable, not longer for its own sake
+- required topics: what to do, what to see, surprising history if available, where to eat, what to eat, tips, useful data, and pictures
+- food and restaurant guidance must be framed as planning leads unless live hours, booking, and recent quality have been verified
+- image galleries follow the same real-place representation filter as place cards
+- avoid generic encyclopedic history; include only details that make the stop more memorable or useful for the traveler
+- keep the language casual and practical, like a human travel note, not a brochure
 
 Category gradient mapping:
 
-- `City`: slateblue-heavy cool gradient
-- `Mountain`: forest to slateblue cool-dark gradient
 - `Coast`: slateblue to mist to white
+- `Nature`: forest to slateblue cool-dark gradient
+- `Village`: terracotta to stonepaper to white
 - `Heritage`: terracotta to stonepaper to white
-- `Goal Stop`: forest to terracotta to stonepaper
+- `Activity`: forest to slateblue to terracotta
 
 Comparison tables:
 
@@ -352,6 +489,7 @@ Footer:
   - slight translate on cards or button
   - stronger shadow
   - small color/background emphasis
+- clickable place cards use the same subtle lift/shadow behavior and visible keyboard focus
 - no aggressive animation, bouncing, or flashy transitions
 - focus rings use terracotta and are always visible on keyboard interaction
 
@@ -375,6 +513,8 @@ Specific conversions:
 
 - itinerary table becomes accordion day cards
 - card grids reduce from 3 columns to 2, then 1
+- place detail hero stacks into text first and image/quick facts second
+- place detail info cards, food cards, and gallery cards stack on mobile without hiding content
 - control rows wrap
 - nav remains horizontally scrollable if needed
 
@@ -388,6 +528,7 @@ These rules are additive overlays. They adapt presentation for explicit accessib
 - When stronger content grouping is requested, cluster related schedule items, practical notes, and stop cards into clearer sections or accordions while keeping the current card language.
 - When simplified navigation is requested, reduce nav choices to the major sections and keep anchor labels literal and predictable.
 - Keyboard focus must remain visible with the terracotta focus language, including nav links, filters, accordions, print buttons, and any interactive cards.
+- Place-card route interactions must be keyboard-accessible and must not trap focus on detail pages.
 - Print output must preserve headings, itinerary order, segment labels, stop labels, and practical notes clearly on white paper.
 - Do not introduce a new theme, palette, type scale, dashboard layout, or unrelated component language for accessibility variants.
 
@@ -408,6 +549,8 @@ These rules must remain stable across executions:
 - rounded generous cards
 - soft atmospheric gradients
 - clear narrative section intros
+- filterable real-image place cards
+- guide-style place detail pages when key place cards are clickable
 - subtle motion only
 - print-friendly output
 

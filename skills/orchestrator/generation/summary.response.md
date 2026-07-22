@@ -3,6 +3,9 @@
 ## Implementation Scope
 
 - Brief ID (`brief_id`): [brief-...]
+- Trip dossier ID (`trip_doc_id`): [trip-doc-...]
+- Trip dossier path: `saved-plans/[brief_id].md`
+- Discovery ID (`discovery_id`): [discovery-...]
 - Plan set ID (`plan_set_id`): [plans-...]
 - Selected plan ID (`plan_id`): [plan-...]
 - Revision ID (`revision_id`): [revision-... / none]
@@ -13,6 +16,15 @@
 - Tone: [value]
 - Audience: [value]
 - Length or depth: [value]
+- Dossier read before generation: [yes/no]
+- Dossier updated after generation: [yes/no]
+- Destination research completed for webpage: [yes/no/not applicable]
+- Travel blog or guide pages inspected: [count / not applicable]
+- Free place image provenance completed: [yes/no/not applicable]
+- Place detail routes completed: [yes/no/not applicable + route list]
+- Day detail map routes completed: [yes/no/not applicable + route list]
+- Day-by-day map pin coverage completed: [yes/no/not applicable + summary]
+- Locked webpage design preserved: [yes/no + note]
 
 ## Constraints Honored
 
@@ -46,6 +58,11 @@
 - Shared facts preserved across outputs: [yes/no + short note]
 - Assumptions still present: [list or none]
 - Unresolved items surfaced explicitly: [list or none]
+- Human profile and activity decisions preserved: [yes/no + short note]
+- Destination research relevance: [yes/no/not applicable + short note]
+- Image licensing/provenance status: [complete / partial / not applicable + short note]
+- Place detail route/design status: [complete / partial / not applicable + short note]
+- Day map route/pin coverage status: [complete / partial / not applicable + short note]
 
 ## Final Status
 
