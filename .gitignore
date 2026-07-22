@@ -6,3 +6,15 @@ dist/
 .env.*
 !.env.example
 skills/interaction-reviewer/reports/*.md
+
+# Local/generated files not intended for repo upload
+Screenshot 2026-07-21 at 23.42.12.png
+Screenshot 2026-07-21 at 23.43.14.png
+TODO.md
+saved-plans/brief-september-18-24-trip-design.md
+saved-plans/brief-september-18-24-trip-handoff-report.md
+saved-plans/madrid-cuenca-denia-2026-06.md
+skills/orchestrator/discovery/
+src/components/DayDetailPage.tsx
+src/components/DayMap.tsx
+src/components/PlaceDetailPage.tsx
